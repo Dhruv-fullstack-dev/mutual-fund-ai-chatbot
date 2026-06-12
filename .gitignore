@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+
+# Data (scraped content — not committed)
+data/raw/
+data/processed/
+data/url-registry.jsonl
+data/completeness/
+
+# Keep directory structure
+!data/raw/value-research/.gitkeep
+!data/raw/morningstar/.gitkeep
+!data/processed/markdown/.gitkeep
+!data/processed/metadata/.gitkeep
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Playwright browsers
+/playwright/.cache/
+
+# Coverage
+coverage/
+
+# Misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
