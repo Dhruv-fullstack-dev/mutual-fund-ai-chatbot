@@ -31,7 +31,7 @@ export const SOURCES: SourceConfig[] = [
     fund_url_pattern: /^https:\/\/www\.morningstar\.in\/mutualfunds\/[a-z0-9]+\/[a-z0-9\-]+\/overview\.aspx$/,
     base_url: 'https://www.morningstar.in',
     scrape_delay_ms: 2000,
-    max_pages: 10,
+    max_pages: 50,
   },
 ]
 

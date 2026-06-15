@@ -3,15 +3,12 @@ export interface ParsedResponse {
   has_insufficient_signal: boolean
 }
 
-// Phrases Gemini returns when context is missing the answer
+// Only flag as insufficient when the response contains NO useful answer at all.
+// Partial answers ("I don't have data on X but here's Y") should pass through.
 const INSUFFICIENT_SIGNALS: RegExp[] = [
-  /i don'?t have enough information/i,
-  /not (enough|sufficient) (information|context|data)/i,
-  /cannot (find|locate|determine)/i,
-  /the (context|provided (information|context)) (does not|doesn'?t) (contain|include|mention)/i,
-  /no information (about|on|regarding) (this|that|the)/i,
-  /this (information|data) (is not|isn'?t) (available|present) in (the |my )?sources?/i,
-  /based on the provided context,? (i cannot|there is no)/i,
+  /no (mutual fund|fund) (information|data) (is |was )?(available|provided|found) in (the |my )?context/i,
+  /the context (contains?|has) no (useful |relevant )?(information|data)/i,
+  /\(no context available\)/i,
 ]
 
 export function parseResponse(rawText: string): ParsedResponse {

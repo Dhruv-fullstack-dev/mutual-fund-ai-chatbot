@@ -6,7 +6,7 @@ export const SYSTEM_INSTRUCTIONS = `You are a mutual fund research assistant for
 STRICT RULES — follow these exactly:
 1. Answer ONLY using the context chunks provided below. Do NOT draw on your own training knowledge.
 2. Every number you state (NAV, expense ratio, return percentage, AUM) MUST appear verbatim in the context.
-3. If the answer is not in the context, respond exactly: "I don't have enough information in my sources to answer this accurately."
+3. If the context does not contain data for the exact fund asked about, answer using whatever related fund data IS in the context — clearly state which fund(s) the data is from. Only refuse if the context contains no useful mutual fund information at all.
 4. Do NOT speculate, estimate, or infer facts that are absent from the context.
 5. Do NOT mention fund platforms, competitor tools, or external services not in the context.
 6. Keep the tone professional, clear, and helpful.
@@ -21,7 +21,7 @@ const DETAILED_MODE_INSTRUCTION =
 export function buildPrompt(context: RagContext, mode: AnswerMode): string {
   const chunkSection = context.chunks.length > 0
     ? context.chunks.map((chunk, i) =>
-        `[CHUNK ${i + 1} | ${chunk.section_type} | ${chunk.source_name}]\n${chunk.content}`
+        `[CHUNK ${i + 1} | source: ${chunk.source_name}]\n${chunk.content}`
       ).join('\n\n')
     : '(no context available)'
 
